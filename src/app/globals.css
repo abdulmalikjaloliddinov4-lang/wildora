@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --st-LC: #5fa36b;
+  --st-NT: #8fba5a;
+  --st-VU: #e0b341;
+  --st-EN: #e07a3c;
+  --st-CR: #e0584a;
+  color-scheme: dark;
+}
+
+html { background: #0b0f0c; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  @apply bg-night font-sans text-ivory antialiased;
+  font-feature-settings: "ss01", "cv11";
+  overflow-x: hidden;
+}
+
+::selection { background: rgba(212, 162, 76, 0.35); color: #f3efe6; }
+
+/* thin, quiet scrollbar */
+::-webkit-scrollbar { width: 10px; height: 8px; }
+::-webkit-scrollbar-track { background: #0b0f0c; }
+::-webkit-scrollbar-thumb { background: #263029; border-radius: 999px; border: 2px solid #0b0f0c; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@layer components {
+  .glass {
+    background: rgba(20, 26, 22, 0.65);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(243, 239, 230, 0.12);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  }
+  .panel {
+    @apply rounded-card border border-hair bg-card;
+  }
+  .scrim {
+    background: linear-gradient(180deg, rgba(11, 15, 12, 0) 0%, rgba(11, 15, 12, 0.6) 60%, rgba(11, 15, 12, 0.95) 100%);
+  }
+  .page { @apply mx-auto w-full max-w-page px-5 md:px-8 xl:px-20; }
+  .section { @apply py-20 md:py-28; }
+  .dot-grid {
+    background-image: radial-gradient(rgba(243, 239, 230, 0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+/* subtle film grain over the whole page */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 8s steps(10) infinite;
+}
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-5%, 4%); }
+  40% { transform: translate(3%, -6%); }
+  60% { transform: translate(-4%, -2%); }
+  80% { transform: translate(5%, 5%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .grain::after { display: none; }
+}
